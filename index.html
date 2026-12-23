@@ -606,7 +606,8 @@
             <button class="accordion-header" onclick="toggleAccordion(this)">
               <span>❓ ${L.quiz}</span><span class="arrow">▼</span>
             </button>
-            <div class="accordion-body">${L.placeholderQuiz}</div>
+                              <div class="accordion-body">${activeTab === 'prog' ? `<div style="text-align:center; padding:15px 10px;"><p style="margin-bottom:12px; color:#7e6673; font-weight:bold;">🎯 الكويزات التفاعلية:</p><div style="display:flex; flex-direction:column; gap:10px; align-items:center;"><a href="./quiz1.html" target="_blank" style="display:inline-block; width:85%; max-width:300px; padding:12px 24px; background:#ec407a; color:#fff; text-decoration:none; border-radius:12px; font-weight:bold; box-shadow:0 4px 12px rgba(236,64,122,0.3);">🎯 كويز الجزء الأول</a><a href="./quiz2.html" target="_blank" style="display:inline-block; width:85%; max-width:300px; padding:12px 24px; background:#ab47bc; color:#fff; text-decoration:none; border-radius:12px; font-weight:bold; box-shadow:0 4px 12px rgba(171,71,188,0.3);">🎯 كويز الجزء الثاني</a><a href="./quiz3.html" target="_blank" style="display:inline-block; width:85%; max-width:300px; padding:12px 24px; background:#42a5f5; color:#fff; text-decoration:none; border-radius:12px; font-weight:bold; box-shadow:0 4px 12px rgba(66,165,245,0.3);">🎯 كويز الجزء الثالث</a><a href="./quiz_mid.html" target="_blank" style="display:inline-block; width:85%; max-width:300px; padding:12px 24px; background:#ff7043; color:#fff; text-decoration:none; border-radius:12px; font-weight:bold; box-shadow:0 4px 12px rgba(255,112,67,0.3);">🔥 كويز المد الشامل</a></div></div>` : L.placeholderQuiz}
+
           </div>
         </div>
       `;
