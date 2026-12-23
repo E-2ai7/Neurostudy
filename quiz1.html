@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كويز أساسيات البرمجة - الجزء الأول 🎀</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #fff0f6;
+      color: #3d2c35;
+      margin: 0;
+      padding: 20px 14px 40px;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .header {
+      background: #fff;
+      border: 1px solid #f8bbd0;
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(236, 64, 122, 0.12);
+      margin-bottom: 18px;
+    }
+    .header h1 {
+      color: #ec407a;
+      font-size: 1.3rem;
+      margin: 0 0 6px;
+    }
+    .header p {
+      color: #7e6673;
+      font-size: 0.9rem;
+      margin: 0;
+    }
+    .back-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 14px;
+      background: #fce4ec;
+      color: #ec407a;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 0.85rem;
+    }
+    .question-card {
+      background: #fff;
+      border: 1px solid #f8bbd0;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(236, 64, 122, 0.08);
+    }
+    .q-title {
+      font-weight: 700;
+      margin-bottom: 10px;
+      direction: ltr;
+      text-align: left;
+      font-size: 0.98rem;
+    }
+    .option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      direction: ltr;
+      background: #fff8fb;
+      border: 1px solid #f8bbd0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.93rem;
+      color: #3d2c35;
+      transition: all 0.2s;
+    }
+    .option:hover:not(:disabled) {
+      background: #fce4ec;
+    }
+    .option.correct {
+      background: #e8f5e9;
+      border-color: #4caf50;
+      color: #1b5e20;
+      font-weight: 700;
+    }
+    .option.wrong {
+      background: #ffebee;
+      border-color: #f44336;
+      color: #b71c1c;
+    }
+    .explanation {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: #f3e5f5;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: #4a148c;
+    }
+    .score-box {
+      background: #ec407a;
+      color: #fff;
+      text-align: center;
+      padding: 18px;
+      border-radius: 16px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-top: 20px;
+      display: none;
+      box-shadow: 0 6px 20px rgba(236, 64, 122, 0.25);
+    }
+    .retry-btn {
+      margin-top: 10px;
+      padding: 8px 18px;
+      background: #fff;
+      color: #ec407a;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🎯 كويز أساسيات البرمجة — الجزء الأول (P1)</h1>
+      <p>Problem Solving, Algorithms, Pseudocode &amp; Flowcharts (10 أسئلة شاملة)</p>
+      <a href="./index.html" class="back-btn">⬅️ الرجوع للموقع</a>
+    </div>
+
+    <div id="quiz"></div>
+
+    <div id="scoreBox" class="score-box">
+      <div id="scoreText"></div>
+      <button class="retry-btn" onclick="location.reload()">🔄 إعادة الكويز</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "1. Which symbol in a Flowchart is used to represent a decision-making step (e.g., if-condition)?",
+        options: ["Oval", "Rectangle", "Diamond", "Parallelogram"],
+        answer: 2,
+        exp: "شكل المعين (Diamond) يُستخدم لاتخاذ القرار أو الشرط (Yes/No أو True/False)."
+      },
+      {
+        q: "2. Which algorithm property ensures that it terminates after a limited number of steps?",
+        options: ["Input", "Finiteness", "Definiteness", "Effectiveness"],
+        answer: 1,
+        exp: "المحدودية (Finiteness) تعني أن الخوارزمية لازم تتوقف بعد عدد محدد من الخطوات وما تستمر للأبد."
+      },
+      {
+        q: "3. In a Flowchart, which shape is used for Input and Output operations?",
+        options: ["Parallelogram", "Diamond", "Rectangle", "Circle"],
+        answer: 0,
+        exp: "متوازي الأضلاع (Parallelogram) يُستخدم للإدخال (Input) والإخراج (Output)."
+      },
+      {
+        q: "4. What is the correct order of the first two steps in Problem Solving?",
+        options: ["Coding then Testing", "Define (Analyse) then Plan the Solution", "Document then Code", "Test then Analyse"],
+        answer: 1,
+        exp: "أول خطوة هي تحديد وتحليل المشكلة (Define/Analyse)، وثاني خطوة هي تخطيط الحل وكتابة الخوارزمية (Plan)."
+      },
+      {
+        q: "5. What does the expression (135 div 60) evaluate to?",
+        options: ["15", "2", "2.25", "75"],
+        answer: 1,
+        exp: "العملية div تعطي ناتج القسمة الصحيح فقط: 135 ÷ 60 = 2 والباقي 15."
+      },
+      {
+        q: "6. What does the expression (135 mod 60) evaluate to?",
+        options: ["2", "60", "15", "1"],
+        answer: 2,
+        exp: "العملية mod تعطي باقي القسمة: 135 ÷ 60 = 2 والباقي 15."
+      },
+      {
+        q: "7. Which property states that every step in an algorithm must be clear and have only one meaning?",
+        options: ["Definiteness", "Output", "Finiteness", "Input"],
+        answer: 0,
+        exp: "الوضوح (Definiteness) يعني كل خطوة لازم تكون دقيقة وواضحة إلها معنى واحد فقط."
+      },
+      {
+        q: "8. In Pseudocode, why do we use a 'temp' variable when swapping two variables a and b?",
+        options: ["To speed up Python", "So the original value of a is not lost", "To convert a to integer", "Because END requires it"],
+        answer: 1,
+        exp: "نستخدم متغير مؤقت (temp) حتى نحفظ قيمة a وما تضيع لما ننطيها قيمة b."
+      },
+      {
+        q: "9. What is the output of: SET sum = 0; FOR i = 1 TO 4: IF i MOD 2 == 0 THEN sum = sum + i; DISPLAY sum",
+        options: ["2", "4", "6", "10"],
+        answer: 2,
+        exp: "الأعداد الزوجية بين 1 و 4 هي 2 و 4، ومجموعها: 2 + 4 = 6."
+      },
+      {
+        q: "10. In an IPO Table, which part holds calculations like 'area = 3.14 × r × r'?",
+        options: ["Input", "Process", "Output", "Start"],
+        answer: 1,
+        exp: "العمليات الحسابية والقرارات تكون دائماً في جزء المعالجة (Process)."
+      }
+    ];
+
+    let score = 0;
+    let answered = 0;
+    const quizDiv = document.getElementById("quiz");
+
+    questions.forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.className = "question-card";
+
+      const title = document.createElement("div");
+      title.className = "q-title";
+      title.textContent = item.q;
+      card.appendChild(title);
+
+      const expDiv = document.createElement("div");
+      expDiv.className = "explanation";
+      expDiv.textContent = "💡 الشرح: " + item.exp;
+
+      const btns = [];
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.textContent = opt;
+        btn.onclick = () => {
+          btns.forEach(b => b.disabled = true);
+          if (i === item.answer) {
+            btn.classList.add("correct");
+            score++;
+          } else {
+            btn.classList.add("wrong");
+            btns[item.answer].classList.add("correct");
+          }
+          expDiv.style.display = "block";
+          answered++;
+          if (answered === questions.length) {
+            const box = document.getElementById("scoreBox");
+            const pct = Math.round((score / questions.length) * 100);
+            document.getElementById("scoreText").textContent =
+              `🎉 نتيجتج: ${score} من ${questions.length} (${pct}%)`;
+            box.style.display = "block";
+          }
+        };
+        btns.push(btn);
+        card.appendChild(btn);
+      });
+
+      card.appendChild(expDiv);
+      quizDiv.appendChild(card);
+    });
+  </script>
+</body>
+</html>
