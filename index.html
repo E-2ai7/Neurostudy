@@ -707,5 +707,290 @@
   applyTheme();
   applyLang();
 </script>
+  <!-- 3D Study Buddy Robot Widget -->
+<style>
+  #study-bot-wrapper {
+    position: fixed;
+    bottom: 16px;
+    left: 16px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    pointer-events: none;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  #bot-bubble {
+    pointer-events: auto;
+    max-width: 210px;
+    background: rgba(255, 255, 255, 0.96);
+    color: #3d2c35;
+    border: 1.5px solid #f8bbd0;
+    border-radius: 14px 14px 14px 4px;
+    padding: 8px 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.45;
+    box-shadow: 0 8px 20px rgba(236, 64, 122, 0.18);
+    direction: rtl;
+    text-align: right;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    cursor: pointer;
+    position: relative;
+  }
+
+  #bot-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 16px;
+    width: 12px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.96);
+    border-left: 1.5px solid #f8bbd0;
+    border-bottom: 1.5px solid #f8bbd0;
+    transform: rotate(-45deg);
+  }
+
+  #bot-bubble.hide {
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+    pointer-events: none;
+  }
+
+  #study-bot {
+    pointer-events: auto;
+    width: 56px;
+    height: 62px;
+    cursor: pointer;
+    position: relative;
+    animation: botFloat 3s ease-in-out infinite;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @keyframes botFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-6px) rotate(1.5deg); }
+  }
+
+  .bot-antenna {
+    width: 3px;
+    height: 10px;
+    background: #d8a7b8;
+    margin: 0 auto;
+    position: relative;
+    border-radius: 2px;
+  }
+
+  .bot-antenna::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ff80ab, #ec407a);
+    box-shadow: 0 0 8px rgba(236, 64, 122, 0.65);
+  }
+
+  .bot-head {
+    width: 50px;
+    height: 36px;
+    margin: 0 auto;
+    border-radius: 16px;
+    background: radial-gradient(circle at 30% 25%, #ffffff 0%, #fce4ec 45%, #f48fb1 100%);
+    box-shadow:
+      inset -4px -5px 8px rgba(194, 24, 91, 0.22),
+      inset 3px 4px 7px rgba(255, 255, 255, 0.9),
+      0 8px 14px rgba(236, 64, 122, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .bot-head::before,
+  .bot-head::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    width: 6px;
+    height: 12px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #f8bbd0, #ec407a);
+  }
+  .bot-head::before { left: -4px; }
+  .bot-head::after { right: -4px; }
+
+  .bot-screen {
+    width: 38px;
+    height: 22px;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #2d1e2f, #1a111c);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bot-screen::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: -6px;
+    width: 24px;
+    height: 14px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+    transform: rotate(-20deg);
+  }
+
+  .bot-eye {
+    width: 7px;
+    height: 9px;
+    background: #80deea;
+    border-radius: 4px;
+    box-shadow: 0 0 6px #80deea;
+    animation: botBlink 4.2s infinite;
+  }
+
+  @keyframes botBlink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(0.1); }
+  }
+
+  .bot-body {
+    width: 30px;
+    height: 14px;
+    margin: 2px auto 0;
+    border-radius: 6px 6px 12px 12px;
+    background: radial-gradient(circle at 35% 20%, #fff 0%, #f8bbd0 55%, #ec407a 100%);
+    box-shadow: 0 5px 10px rgba(236, 64, 122, 0.25);
+  }
+
+  .bot-shadow {
+    width: 34px;
+    height: 6px;
+    margin: 2px auto 0;
+    background: rgba(236, 64, 122, 0.18);
+    border-radius: 50%;
+    filter: blur(2px);
+  }
+</style>
+
+<div id="study-bot-wrapper">
+  <div id="bot-bubble" title="اضغط لتغيير الجملة">بس خلي تصير الساعة 10 وأبدي...</div>
+  <div id="study-bot" title="اضغطني!">
+    <div class="bot-antenna"></div>
+    <div class="bot-head">
+      <div class="bot-screen">
+        <div class="bot-eye"></div>
+        <div class="bot-eye"></div>
+      </div>
+    </div>
+    <div class="bot-body"></div>
+    <div class="bot-shadow"></div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const quotes = [
+      "بس خلي تصير الساعة 10 وأبدي...",
+      "صارت 10:02، راحت الفرصة.. ننتظر الـ 10:30!",
+      "أقرأ سطرين وأفتح تيك توك ربع ساعة كمكافأة.",
+      "النية موجودة، بس المخ بعده مطفي وضع الطيران.",
+      "سويت آيس كوفي حتى أصحصح، نعست أكثر.",
+      "راح أقسم المادة أجزاء، وبعدين أرتب المكتب، وبعدين أنام.",
+      "هسه بس أگلب بالملزمة وأشوف شكم صفحة هي.",
+      "الصفحة الأولى: سهلة! الصفحة الثانية: منو أني ووين؟",
+      "أكبر جذبة بالتاريخ: راح أفهمها الصبح قبل الامتحان.",
+      "معدل التركيز مالي اليوم: صفر فاصل صفر.",
+      "كل ما أفتح الملزمة، تجيني فكرة مشروع مليونيرية.",
+      "ترا القراءة بالعين مو دراسة، بس لا تگول لأحد!",
+      "ليش الكرسي يصير غير مريح بس وقت الدراسة؟",
+      "هسه أراجع المخطط بس.. والملزمة؟ الله كريم.",
+      "اكتشفت إني أحتاج أغسل الصحون فوراً قبل ما أقرأ.",
+      "السطر الثالث بيه كلمة ما عرفتها، لازم استراحة.",
+      "لو الامتحان بالتصفح بالإنستغرام چان طلعت الأولى.",
+      "أحاول أحفظ التعريف، عقلي يشغّل أغنية قديمة.",
+      "اليوم غير، اليوم أختم المادة.. *تغمض عينها*",
+      "المشكلة مو بالملزمة، المشكلة بالجاذبية مال السرير.",
+      "بس أجاوب على هذه الرسالة وأرجع أدرس.. (مرت ساعة).",
+      "أحفظ الفقرة بالورقة والقلم حتى ما أنساها.. نسيتها.",
+      "شوفني ألوّن بالهايلايتر كأنني أرسم لوحة فنية.",
+      "إذا قررت أدرس بالليل، أنام. إذا بالصبح، ما أكعد.",
+      "هسه لو گمت سويت چاي مو أحسن من هذا التفكير؟",
+      "عندي طاقة أنظف البيت كله، بس ما عندي طاقة أقرأ صفحة.",
+      "الوقت يمشي بسرعة بالاستراحة، ويوكف بالدراسة.",
+      "قررت أدرس 25 دقيقة وأرتاح 5.. حالياً بالاستراحة الرابعة.",
+      "من تشوف كلمة 'Introduction' وتفرح وتدري الجاي كارثة.",
+      "لا تضوج، حتى النيورونات بعقلك هسه گاعدة تتشاور.",
+      "أقرأ السؤال مرتين، الثالث من الفرحة أجاوب غلط.",
+      "ترا بس تبلّش أول 5 دقايق الباقي يسهل.. يمكن.",
+      "لو گاعدة أعد النجوم أسهل من حفظ هذا التعداد.",
+      "الموبايل يباوعلي ويگولي: تعال، شدعوة هالجدية؟",
+      "خلصت العنوان الرئيسي، أستحق غفوة 4 ساعات.",
+      "أكدر أحفظ قصيدة من 20 بيت، بس مو هاي النقطتين.",
+      "ترا التعب مال التفكير بالدراسة أصعب من الدراسة نفسها.",
+      "هسه نطلع ورقة وقلم، نكتب التاريخ، ونرجع ننام.",
+      "المادة سهلة بس يرادلها دماغ غير دماغي الحالي.",
+      "كلشي يطلع مفهوم بالفيديو، أول ما أسده أنسى اسمي.",
+      "إذا قريت كلشي باللون الأصفر، يعني كله مهم!",
+      "أسمّع لنفسي بالسر وأقنع نفسي إني ضابطة المادة.",
+      "مو بس أني أأجّل، حتى المطر يأجّل اليوم.",
+      "أريد بس شخص يدرس بمكاني وأني أروح أمتحن.",
+      "عقلي: نامي هسه وبكرا الفجر ندرس. الفجر: نامي بعد!",
+      "لا تتوقف، بس اخذ نفس وكمّل سطر واحد بس.",
+      "فد سؤال بريء: منو اللي اخترع الامتحانات؟",
+      "كملت جزء كامل! هسه لازم أخبر العالم كله بإنجازي.",
+      "مستواي بالتركيز حالياً نفس إشارة الواي فاي بآخر غرفة.",
+      "ترا عادي تغلط بالكويز هنا، المهم بالامتحان تجيبها.",
+      "كل ما أضغط 'أعد الكويز' أكتشف معلومات جديدة.",
+      "الامتحان قرب، والمعلومات لسه بالطريق ما وصلت.",
+      "أهم شي النفسية، حتى لو الملزمة بعدهي جديدة.",
+      "تخيل تفوت القاعة وتطلع الأسئلة كلها من الصفحة اللي عبرتها!",
+      "أحاول أركز، بس صوت الساعة يتحداني.",
+      "يلا يا بطلة، باقي شوية وتفتكين وترتاحين.",
+      "جرب تحفظها كأنك تشرحها لواحد نايم.",
+      "الدراسة صعبة، بس فرحة ما بعد الامتحان تسوى.",
+      "هسه بدون تسويف.. افتح الملزمة وبلّش!",
+      "إذا ضحكت، فالمهم إنّك فكّيت الضغط.. يلا ارجع اقرأ!"
+    ];
+
+    const bubble = document.getElementById("bot-bubble");
+    const bot = document.getElementById("study-bot");
+    let currentIndex = 0;
+
+    function showNextQuote() {
+      bubble.classList.add("hide");
+      setTimeout(() => {
+        let nextIndex;
+        do {
+          nextIndex = Math.floor(Math.random() * quotes.length);
+        } while (nextIndex === currentIndex && quotes.length > 1);
+        currentIndex = nextIndex;
+        bubble.textContent = quotes[currentIndex];
+        bubble.classList.remove("hide");
+      }, 250);
+    }
+
+    // تبديل الجملة كل 9 ثوانٍ تلقائياً
+    setInterval(showNextQuote, 9000);
+
+    // أو مباشرة عند الضغط على الروبوت أو الفقاعة
+    bot.addEventListener("click", showNextQuote);
+    bubble.addEventListener("click", showNextQuote);
+  })();
+</script>
+<!-- End 3D Study Buddy Robot Widget -->
+
 </body>
 </html>
