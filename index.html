@@ -572,8 +572,10 @@
             <button class="accordion-header" onclick="toggleAccordion(this)">
               <span>📄 ${L.pdf}</span><span class="arrow">▼</span>
             </button>
-            <div class="accordion-body">${L.placeholderPdf}</div>
-          </div>
+            <div class="accordion-body">
+  ${activeTab === 'prog' ? `<a href="https://drive.google.com/file/d/14vfCIZKCVf0luOWLcRElvRWJFPKGakrf/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" style="display:inline-block; padding:10px 18px; background:#f8a5c2; color:#fff; text-decoration:none; border-radius:10px; font-weight:bold;">📄 فتح ملزمة البرمجة (60 صفحة)</a>` : L.placeholderPdf}
+</div>
+
 
           <div class="accordion-item">
             <button class="accordion-header" onclick="toggleAccordion(this)">
