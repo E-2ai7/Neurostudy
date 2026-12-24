@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>كويز الذكاء الاصطناعي — المحاضرة 2 𐙚</title>
+<title>AI Fundamentals Quiz — Lecture 2 𐙚</title>
 <style>
   :root{--navy:#0f172a;--pink:#ec4899;--soft:#fdf2f8;--border:#fbcfe8;--ok:#15803d;--bad:#b91c1c}
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(180deg,#fff1f7,#eef2ff);color:var(--navy);padding:18px}
-  .wrap{max-width:740px;margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:0 12px 30px rgba(15,23,42,.08)}
+  .wrap{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:0 12px 30px rgba(15,23,42,.08)}
   h1{margin:0 0 6px;font-size:1.35rem;color:var(--navy);text-align:center}
   .sub{text-align:center;color:#64748b;font-size:.92rem;margin-bottom:18px}
   .q{background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:12px}
   .qt{font-weight:700;margin-bottom:10px;line-height:1.5}
   label{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #fce7f3;border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;font-size:.95rem}
   input[type=radio]{accent-color:var(--pink)}
-  .exp{display:none;margin-top:8px;font-size:.86rem;color:#334155;background:#fff;padding:8px 10px;border-radius:8px;border-right:3px solid var(--navy)}
+  .exp{display:none;margin-top:8px;font-size:.86rem;color:#334155;background:#fff;padding:8px 10px;border-radius:8px;border-left:3px solid var(--navy)}
   .ok{border-color:#86efac;background:#f0fdf4;color:var(--ok)}
   .bad{border-color:#fca5a5;background:#fef2f2;color:var(--bad)}
   .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
@@ -27,27 +27,39 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>𐙚 كويز أساسيات الذكاء الاصطناعي — المحاضرة 2</h1>
-  <div class="sub">الوكيل الذكي، المصطلحات، PEAS، أنواع البيئات، والأنظمة المدمجة</div>
+  <h1>𐙚 AI Fundamentals Quiz — Lecture 2</h1>
+  <div class="sub">22 Questions • Intelligent Agents, Key Terms, PEAS, Environments &amp; Embedded Systems</div>
   <form id="quizForm"></form>
   <div class="btns">
-    <button type="button" class="primary" onclick="checkQuiz()">تصحيح الكويز</button>
-    <button type="button" class="sec" onclick="resetQuiz()">إعادة المحاولة</button>
+    <button type="button" class="primary" onclick="checkQuiz()">Check Answers</button>
+    <button type="button" class="sec" onclick="resetQuiz()">Try Again</button>
   </div>
   <div id="res"></div>
 </div>
 <script>
 const data=[
-  {q:"1. ما المقصود بـ (Percept) في دورة عمل الوكيل الذكي؟",o:["مخرجات المشغلات في البيئة","قراءة المستشعر في لحظة معينة","البيانات التدريبية فقط"],a:1,e:"المدخلات تدخل عبر Sensors وتُسمى Percepts، والمخرجات تخرج عبر Actuators وتُسمى Actions."},
-  {q:"2. ما الفرق بين Feature و Label في تعلم الآلة؟",o:["Feature هي الإجابة الصحيحة و Label هو الإدخال","Feature صفة الإدخال و Label الإجابة الصحيحة","كلاهما يعني الخوارزمية"],a:1,e:"الـ Feature خاصية تُعطى للنموذج، والـ Label هو الناتج أو التصنيف الصحيح."},
-  {q:"3. ما المقصود بـ Generalisation (التعميم)؟",o:["حفظ بيانات التدريب بدقة 100%","الأداء الجيد على بيانات جديدة لم يرها النموذج أثناء التدريب","تقليل حجم الذاكرة Flash"],a:1,e:"التعميم يقيس قدرة النموذج على الاستدلال الصحيح مع بيانات جديدة."},
-  {q:"4. في إطار PEAS للمكنسة الروبوتية، أي عنصر يمثل Cliff sensors و LiDAR؟",o:["Performance","Environment","Sensors"],a:2,e:"حساسات الحافة والرادار/الكاميرا من المستشعرات (Sensors)."},
-  {q:"5. أي نوع من الوكلاء يعمل بقواعد if-then على القراءة الحالية فقط؟",o:["Simple reflex","Model-based","Utility-based"],a:0,e:"الوكيل الانعكاسي البسيط لا يحتفظ بحالة داخلية عن العالم."},
-  {q:"6. بيئة الشطرنج تُعد مثالاً شائعاً لبيئة:",o:["ملاحظة كلية ومحدودة (Discrete)","ملاحظة جزئية ومستمرة","عشوائية بالكامل بدون قواعد"],a:0,e:"رقعة الشطرنج واضحة بالكامل وحركاتها منفصلة ومحدودة."},
-  {q:"7. أين يُخزّن البرنامج (Firmware) عادةً في المتحكم الدقيق؟",o:["RAM","Flash","Sensors"],a:1,e:"ذاكرة Flash تحتفظ بالبرنامج، بينما RAM تحتفظ ببيانات التشغيل."},
-  {q:"8. أي منصة مناسبة لمشاريع IoT و TinyML وتحتوي Wi-Fi و Bluetooth؟",o:["ESP32","ملف CSV","معالج صوتي فقط"],a:0,e:"ESP32 متحكم دقيق مدمج فيه Wi-Fi و Bluetooth ويُستخدم في IoT و TinyML."},
-  {q:"9. في المكنسة الروبوتية، أي جزء يُفضّل تشغيله محلياً (On-Device)؟",o:["تقارير الطقس السحابية","تجنب الاصطدام وكشف الدرج فوراً","مزامنة سجل التنظيف"],a:1,e:"قرارات السلامة الفورية تحتاج استجابة سريعة بدون انتظار الإنترنت."},
-  {q:"10. ما تعريف الوكيل العقلاني (Rational Agent)؟",o:["الوكيل الذي يستخدم أكبر نموذج لغوي","الوكيل الذي يختار الفعل المتوقع أن يعظّم مقياس الأداء","الوكيل الذي يعمل بدون مستشعرات"],a:1,e:"العقلانية مرتبطة بتعظيم الأداء المتوقع بناءً على الإدراكات والقدرات."}
+  {q:"1. What is a percept in an intelligent agent's perception-action cycle?",o:["An actuator output into the environment","A sensor reading at a given moment","Training labels only"],a:1,e:"Inputs enter via sensors as percepts, and outputs leave via actuators as actions."},
+  {q:"2. What is the difference between a feature and a label in machine learning?",o:["Feature is the target answer; label is the input","Feature is an input attribute; label is the target output","Both mean the training algorithm"],a:1,e:"Features describe the input, while labels represent the target value or class."},
+  {q:"3. What does generalisation mean?",o:["Memorising training data with 100% accuracy","Performing well on unseen data after training","Reducing Flash memory size"],a:1,e:"Generalisation measures how accurately a model handles new, unseen inputs."},
+  {q:"4. What is inference in AI systems?",o:["Collecting raw datasets","Using a trained model to make predictions on new data","Erasing RAM"],a:1,e:"Inference is the runtime phase where the model produces outputs for new inputs."},
+  {q:"5. In the PEAS framework for a robot vacuum, what do cliff sensors and LiDAR represent?",o:["Performance","Environment","Sensors"],a:2,e:"Cliff sensors, cameras, and LiDAR are sensors."},
+  {q:"6. In PEAS for a robot vacuum, which item belongs to Actuators?",o:["Wheels and suction motor","Battery voltage","Dust bin capacity"],a:0,e:"Wheels and suction motors physically act on the environment."},
+  {q:"7. Which agent type uses condition-action rules based only on the current percept?",o:["Simple reflex agent","Model-based agent","Utility-based agent"],a:0,e:"Simple reflex agents do not maintain an internal state of the world."},
+  {q:"8. Which agent maintains an internal state to track parts of the world not currently visible?",o:["Model-based reflex agent","Simple reflex agent","Random agent"],a:0,e:"Model-based agents keep an internal model of how the world evolves."},
+  {q:"9. Which agent evaluates how desirable a state is using a numerical score?",o:["Utility-based agent","Table-lookup agent","Passive sensor"],a:0,e:"Utility-based agents trade off competing goals using a utility function."},
+  {q:"10. Chess is typically classified as which kind of environment?",o:["Fully observable and discrete","Partially observable and continuous","Completely random with no rules"],a:0,e:"The board state is visible and moves are discrete."},
+  {q:"11. Driving on a public road is usually which kind of environment?",o:["Partially observable, dynamic, and stochastic","Fully observable, static, and deterministic","Single-agent and episodic"],a:0,e:"Drivers cannot see everything, traffic changes continuously, and other actors add uncertainty."},
+  {q:"12. What does a deterministic environment mean?",o:["Next state is completely determined by current state and action","No actions are possible","Rewards are always zero"],a:0,e:"In deterministic environments, outcomes have no randomness given the action."},
+  {q:"13. What does an episodic task mean?",o:["Each episode is independent of previous episodes","All decisions are one giant continuous game","Sensors are disabled between episodes"],a:0,e:"Episodic tasks split work into independent perception-action episodes."},
+  {q:"14. Where is firmware typically stored on a microcontroller?",o:["RAM","Flash","Sensors"],a:1,e:"Flash retains program firmware across power cycles, while RAM holds runtime data."},
+  {q:"15. What is RAM primarily used for during execution?",o:["Permanent factory calibration","Temporary runtime variables and buffers","Printing logs"],a:1,e:"RAM holds volatile working memory while the device runs."},
+  {q:"16. Which platform is commonly used for IoT and TinyML with built-in Wi-Fi and Bluetooth?",o:["ESP32","CSV file","Audio-only codec"],a:0,e:"ESP32 is a microcontroller with integrated Wi-Fi and Bluetooth suited for IoT and TinyML."},
+  {q:"17. Which hardware family is best suited for heavy Edge AI and robotics vision?",o:["NVIDIA Jetson","Plain text editor","Static HTML page"],a:0,e:"Jetson modules provide GPU acceleration for heavier on-device AI."},
+  {q:"18. On a robot vacuum, which task should run on-device?",o:["Weekly cloud weather digests","Obstacle avoidance and stairs detection","Syncing cleaning history"],a:1,e:"Safety-critical decisions need low latency without waiting for the cloud."},
+  {q:"19. What is a major advantage of Edge / On-Device AI?",o:["Lower latency and better privacy","Unlimited disk space","Zero need for testing"],a:0,e:"Processing locally reduces round-trip delay and limits raw data exposure."},
+  {q:"20. What defines a rational agent?",o:["Using the largest language model","Choosing the action expected to maximise performance","Operating without sensors"],a:1,e:"Rationality is about maximising expected performance given percepts and capabilities."},
+  {q:"21. What is overfitting in machine learning?",o:["Model memorises training noise and fails on new data","Model is too simple to learn anything","Dataset has no labels"],a:0,e:"Overfitting hurts generalisation because the model fits noise instead of patterns."},
+  {q:"22. Why do engineers combine local control loops with cloud analytics in smart devices?",o:["Fast safety reactions locally + heavy updates/logging in the cloud","To double power consumption","To avoid using sensors"],a:0,e:"Hybrid architectures balance real-time responsiveness with heavier compute or storage."}
 ];
 const form=document.getElementById("quizForm");
 form.innerHTML=data.map((item,i)=>`
@@ -75,7 +87,7 @@ function checkQuiz(){
   });
   const res=document.getElementById("res");
   res.style.display="block";
-  res.textContent=`نتيجتك: ${score} من ${data.length} 𐙚`;
+  res.textContent=`Your score: ${score} / ${data.length} 𐙚`;
 }
 function resetQuiz(){
   form.reset();
