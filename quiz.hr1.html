@@ -22,80 +22,111 @@
     .primary { background: #ec407a; color: #fff; }
     .sec { background: #f3e5f5; color: #6a1b9a; }
     .res { margin-top: 16px; padding: 14px; border-radius: 13px; background: #fdf2f7; border: 1px solid #f48fb1; text-align: center; font-weight: 700; display: none; }
+    .err { margin-top: 12px; padding: 10px; border-radius: 10px; background: #fff3e0; color: #e65100; font-size: .85rem; display: none; }
   </style>
 </head>
 <body>
   <div class="box">
     <h1>كويز حقوق الإنسان — البارت الأول (MCQ)</h1>
     <div class="sub">المحاضرات (1 - 9) • 20 سؤال اختيارات</div>
+    <div id="err" class="err"></div>
     <div id="quiz"></div>
     <div class="actions">
-      <button class="btn primary" onclick="calc()">عرض النتيجة</button>
-      <button class="btn sec" onclick="resetQ()">إعادة</button>
+      <button type="button" class="btn primary" id="btnCalc">عرض النتيجة</button>
+      <button type="button" class="btn sec" id="btnReset">إعادة</button>
     </div>
     <div id="res" class="res"></div>
   </div>
   <script>
-    const Q = [
-      { q: "1. ما الفارق الجوهري الذي يميّز «الحرية» عن «الحق» في التحليل القانوني؟", o: ["الحرية إباحة الفعل ما لم يُحظر، بينما الحق سلطة أو مصلحة يحميها القانون", "الحرية تمنحها الدولة بقرار إداري، والحق يزول بانتهاء المدة", "لا يوجد فرق بينهما في الفقه القانوني إطلاقاً", "الحق يقتصر على الأجانب فقط"], a: 0 },
-      { q: "2. «غير قابلة للتصرف» من أبرز خصائص حقوق الإنسان ويعني ذلك:", o: ["لا يمكن التنازل عنها أو بيعها أو انتزاعها إلا بضوابط قانونية استثنائية", "تتغير حسب جنسية الفرد ومكانته", "تُمنح لفترة زمنية محددة ثم تسقط", "تقتصر على أوقات السلم فقط"], a: 0 },
+    window.onerror = function (msg, url, line) {
+      var e = document.getElementById("err");
+      if (e) { e.style.display = "block"; e.textContent = "خطأ سطر " + line + ": " + msg; }
+    };
+    var Q = [
+      { q: "1. ما الفارق الجوهري الذي يميّز الحرية عن الحق في التحليل القانوني؟", o: ["الحرية إباحة الفعل ما لم يُحظر، بينما الحق سلطة أو مصلحة يحميها القانون", "الحرية تمنحها الدولة بقرار إداري، والحق يزول بانتهاء المدة", "لا يوجد فرق بينهما في الفقه القانوني إطلاقاً", "الحق يقتصر على الأجانب فقط"], a: 0 },
+      { q: "2. غير قابلة للتصرف من أبرز خصائص حقوق الإنسان ويعني ذلك:", o: ["لا يمكن التنازل عنها أو بيعها أو انتزاعها إلا بضوابط قانونية استثنائية", "تتغير حسب جنسية الفرد ومكانته", "تُمنح لفترة زمنية محددة ثم تسقط", "تقتصر على أوقات السلم فقط"], a: 0 },
       { q: "3. أي إصلاح في وادي الرافدين ارتبط لأول مرة بتقييد سلطة الحكام ووضع تعرفة للغرامات؟", o: ["قانون حمورابي", "إصلاحات أوروكاجينا (حوالي 2350 ق.م)", "قانون لبت عشتار", "قانون دراكون"], a: 1 },
-      { q: "4. أقدم قانون مكتشف أخذ بمبدأ التعويض المالي بالفضة بدلاً من القصاص:", o: ["قانون أورنمو (2113–2096 ق.م)", "قانون أشنونا", "مسلة حمورابي", "إصلاحات كليستينس"], a: 0 },
+      { q: "4. أقدم قانون مكتشف أخذ بمبدأ التعويض المالي بالفضة بدلاً من القصاص:", o: ["قانون أورنمو (2113-2096 ق.م)", "قانون أشنونا", "مسلة حمورابي", "إصلاحات كليستينس"], a: 0 },
       { q: "5. تميزت مسلة حمورابي بـ:", o: ["إلغاء العقوبات تماماً", "تدوين القوانين علناً والأخذ بمبدأ القصاص مع التمييز الطبقي", "مساواة تامة بين الأحرار والعبيد", "اقتصارها على المسائل الدينية"], a: 1 },
       { q: "6. في أثينا، أي إصلاح ألغى استعباد المدينين ووسّع المشاركة السياسية للأحرار؟", o: ["قانون دراكون", "إصلاحات صولون (594 ق.م)", "مرسوم ميلان", "قانون الألواح الاثني عشر"], a: 1 },
       { q: "7. أي مصلح أثيني نقل مركز القرار التشريعي إلى الجمعية الشعبية ورسّخ المساواة أمام القانون؟", o: ["كليستينس", "حمورابي", "جستنيان", "مونتسكيو"], a: 0 },
       { q: "8. الأساس النظري للقانون الطبيعي عند الرومان:", o: ["نظام الأوستراكيزم", "قواعد عدالة عليا ثابتة تستلهمها القوانين الوضعية", "حصر المواطنة بالنبلاء", "إلغاء المحاكم المدنية"], a: 1 },
       { q: "9. أول تدوين مكتوب للقانون الروماني جاء في:", o: ["قانون الألواح الاثني عشر", "ماجنا كارتا", "قانون الهيبياس كوربس", "إعلان فرجينيا"], a: 0 },
-      { q: "10. كيف نظّمت «صحيفة المدينة» العلاقة بعد الهجرة؟", o: ["ألغت حقوق غير المسلمين", "أقرّت حقوق مكونات المدينة ونظّمت التعايش بينها", "جعلت الحاكم فوق المساءلة", "حصرت الحقوق بالملكية العقارية"], a: 1 },
-      { q: "11. يُعد «حلف الفضول» نموذجاً مبكراً لـ:", o: ["نصرة المظلوم ورفع الظلم قبل الإسلام وأقرّه الإسلام", "الاحتكار التجاري", "نظام الوراثة الملكية", "قانون الضرائب الروماني"], a: 0 },
+      { q: "10. كيف نظّمت صحيفة المدينة العلاقة بعد الهجرة؟", o: ["ألغت حقوق غير المسلمين", "أقرّت حقوق مكونات المدينة ونظّمت التعايش بينها", "جعلت الحاكم فوق المساءلة", "حصرت الحقوق بالملكية العقارية"], a: 1 },
+      { q: "11. يُعد حلف الفضول نموذجاً مبكراً لـ:", o: ["نصرة المظلوم ورفع الظلم قبل الإسلام وأقرّه الإسلام", "الاحتكار التجاري", "نظام الوراثة الملكية", "قانون الضرائب الروماني"], a: 0 },
       { q: "12. ذهب إلى أن الأفراد يتنازلون عن كامل حقوقهم لحاكم مطلق لحفظ الأمن:", o: ["جون لوك", "توماس هوبز", "جان جاك روسو", "فولتير"], a: 1 },
       { q: "13. ربط شرعية السلطة بحماية الحقوق الطبيعية وأجاز عزل الحاكم عند الإخلال:", o: ["توماس هوبز", "جون لوك", "ميكيافيلي", "جان بودان"], a: 1 },
-      { q: "14. ارتبط مفهوما «الإرادة العامة» و«سيادة الأمة» بالفيلسوف:", o: ["جان جاك روسو", "توماس هوبز", "أفلاطون", "صولون"], a: 0 },
-      { q: "15. «ماجنا كارتا» (1215) وثيقة تاريخية صادرة في:", o: ["فرنسا", "إنجلترا", "الولايات المتحدة", "روما"], a: 1 },
+      { q: "14. ارتبط مفهوما الإرادة العامة وسيادة الأمة بالفيلسوف:", o: ["جان جاك روسو", "توماس هوبز", "أفلاطون", "صولون"], a: 0 },
+      { q: "15. ماجنا كارتا (1215) وثيقة تاريخية صادرة في:", o: ["فرنسا", "إنجلترا", "الولايات المتحدة", "روما"], a: 1 },
       { q: "16. أرست الحماية الإجرائية ضد الاعتقال التعسفي (1679):", o: ["ماجنا كارتا", "قانون الهيبياس كوربس (Habeas Corpus)", "وثيقة الحقوق (1689)", "إعلان فرجينيا"], a: 1 },
       { q: "17. الوثيقة الأمريكية التي سبقت إعلان الاستقلال ونصّت على الحقوق الطبيعية والمساواة:", o: ["إعلان فرجينيا للحقوق (1776)", "ملتمس الحقوق (1628)", "إعلان حقوق الإنسان (1789)", "مرسوم ميلان"], a: 0 },
       { q: "18. أبرز تحول أحدثه إعلان حقوق الإنسان والمواطن الفرنسي (1789):", o: ["اكتفى بحماية النبلاء", "أعطى الحقوق صياغة كونية وربطها بسيادة الأمة وفصل السلطات", "ألغى قرينة البراءة", "منع تضمين الحقوق في الدساتير"], a: 1 },
       { q: "19. التصنيف الذي يجمع بين المصادر الداخلية والخارجية بصورة متكاملة:", o: ["الدستور الوطني (مثل دستور العراق 2005) والاتفاقيات/المواثيق الدولية", "الأوامر الولائية المؤقتة فقط", "الأعراف القبلية فقط", "اللوائح الداخلية فقط"], a: 0 },
-      { q: "20. أبرز سمة لمرحلة «إعلان الحقوق في صلب الدساتير الحديثة»:", o: ["غياب أي جزاء عند مخالفتها", "السمو الدستوري وإخضاع القوانين المخالفة للرقابة القضائية", "تركها للتنفيذية بلا رقابة", "إلغاء المحاكم الدستورية"], a: 1 }
+      { q: "20. أبرز سمة لمرحلة إعلان الحقوق في صلب الدساتير الحديثة:", o: ["غياب أي جزاء عند مخالفتها", "السمو الدستوري وإخضاع القوانين المخالفة للرقابة القضائية", "تركها للتنفيذية بلا رقابة", "إلغاء المحاكم الدستورية"], a: 1 }
     ];
-    const picked = {};
+    var picked = {};
     function render() {
-      const el = document.getElementById("quiz"); el.innerHTML = "";
-      Q.forEach((item, i) => {
-        const c = document.createElement("div"); c.className = "q-card";
-        c.innerHTML = `<div class="q-text">${item.q}</div>`;
-        const oDiv = document.createElement("div"); oDiv.className = "opts";
-        item.o.forEach((t, j) => {
-          const b = document.createElement("button"); b.className = "opt"; b.textContent = t;
-          b.onclick = () => {
-            if (picked[i] !== undefined) return;
-            picked[i] = j;
-            c.querySelectorAll(".opt").forEach((btn, k) => {
-              btn.disabled = true;
-              if (k === item.a) btn.classList.add("ok");
-              else if (k === j) btn.classList.add("no");
-            });
-          };
-          if (picked[i] !== undefined) {
-            b.disabled = true;
-            if (j === item.a) b.classList.add("ok");
-            else if (j === picked[i]) b.classList.add("no");
+      var el = document.getElementById("quiz");
+      if (!el) return;
+      el.innerHTML = "";
+      for (var i = 0; i < Q.length; i++) {
+        (function (idx) {
+          var item = Q[idx];
+          var c = document.createElement("div");
+          c.className = "q-card";
+          var qt = document.createElement("div");
+          qt.className = "q-text";
+          qt.textContent = item.q;
+          c.appendChild(qt);
+
+          var oDiv = document.createElement("div");
+          oDiv.className = "opts";
+          var buttons = [];
+          for (var j = 0; j < item.o.length; j++) {
+            (function (optIdx) {
+              var b = document.createElement("button");
+              b.type = "button";
+              b.className = "opt";
+              b.textContent = item.o[optIdx];
+              if (picked[idx] !== undefined) {
+                b.disabled = true;
+                if (optIdx === item.a) b.className += " ok";
+                else if (optIdx === picked[idx]) b.className += " no";
+              }
+              b.addEventListener("click", function () {
+                if (picked[idx] !== undefined) return;
+                picked[idx] = optIdx;
+                for (var k = 0; k < buttons.length; k++) {
+                  buttons[k].disabled = true;
+                  if (k === item.a) buttons[k].className += " ok";
+                  else if (k === optIdx) buttons[k].className += " no";
+                }
+              });
+              buttons.push(b);
+              oDiv.appendChild(b);
+            })(j);
           }
-          oDiv.appendChild(b);
-        });
-        c.appendChild(oDiv); el.appendChild(c);
-      });
+          c.appendChild(oDiv);
+          el.appendChild(c);
+        })(i);
+      }
     }
-    function calc() {
-      let s = 0; Q.forEach((q, i) => { if (picked[i] === q.a) s++; });
-      const r = document.getElementById("res"); r.style.display = "block";
-      r.textContent = `نتيجتج: ${s} من ${Q.length}`;
-    }
-    function resetQ() { Object.keys(picked).forEach(k => delete picked[k]); document.getElementById("res").style.display = "none"; render(); }
+    document.getElementById("btnCalc").addEventListener("click", function () {
+      var s = 0;
+      for (var i = 0; i < Q.length; i++) { if (picked[i] === Q[i].a) s++; }
+      var r = document.getElementById("res");
+      r.style.display = "block";
+      r.textContent = "نتيجتج: " + s + " من " + Q.length;
+    });
+    document.getElementById("btnReset").addEventListener("click", function () {
+      picked = {};
+      document.getElementById("res").style.display = "none";
+      render();
+    });
     render();
   </script>
 </body>
 </html>
 
-      
+
       
