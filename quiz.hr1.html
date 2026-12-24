@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كويز حقوق الإنسان — البارت الأول (1 - 9)</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body { margin: 0; padding: 18px; background: #fff5f8; color: #3b2632; }
+    .box { max-width: 780px; margin: 0 auto; background: #fff; border-radius: 20px; padding: 22px; border: 1px solid #f8bbd0; box-shadow: 0 10px 28px rgba(236,64,122,.12); }
+    h1 { margin: 0 0 6px; text-align: center; color: #c2185b; font-size: 1.45rem; }
+    .sub { text-align: center; color: #7e6673; margin-bottom: 18px; font-size: .95rem; }
+    .q-card { background: #fffafd; border: 1px solid #f3cfe0; border-radius: 15px; padding: 15px; margin-bottom: 14px; }
+    .q-text { font-weight: 700; margin-bottom: 10px; line-height: 1.6; }
+    .opts { display: flex; flex-direction: column; gap: 8px; }
+    .opt { text-align: right; padding: 10px 13px; border-radius: 11px; border: 1.5px solid #e6c6d5; background: #fff; color: #3b2632; cursor: pointer; font-size: .94rem; }
+    .opt:hover:not(:disabled) { border-color: #ec407a; background: #fff0f6; }
+    .opt.ok { background: #e8f5e9; border-color: #2e7d32; color: #1b5e20; font-weight: 700; }
+    .opt.no { background: #ffebee; border-color: #c62828; color: #b71c1c; }
+    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+    .btn { border: none; border-radius: 12px; padding: 12px 22px; font-weight: 700; cursor: pointer; }
+    .primary { background: #ec407a; color: #fff; }
+    .sec { background: #f3e5f5; color: #6a1b9a; }
+    .res { margin-top: 16px; padding: 14px; border-radius: 13px; background: #fdf2f7; border: 1px solid #f48fb1; text-align: center; font-weight: 700; display: none; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>كويز حقوق الإنسان — البارت الأول (MCQ)</h1>
+    <div class="sub">المحاضرات (1 - 9) • 20 سؤال اختيارات</div>
+    <div id="quiz"></div>
+    <div class="actions">
+      <button class="btn primary" onclick="calc()">عرض النتيجة</button>
+      <button class="btn sec" onclick="resetQ()">إعادة</button>
+    </div>
+    <div id="res" class="res"></div>
+  </div>
+  <script>
+    const Q = [
+      { q: "1. ما الفارق الجوهري الذي يميّز «الحرية» عن «الحق» في التحليل القانوني؟", o: ["الحرية إباحة الفعل ما لم يُحظر، بينما الحق سلطة أو مصلحة يحميها القانون", "الحرية تمنحها الدولة بقرار إداري، والحق يزول بانتهاء المدة", "لا يوجد فرق بينهما في الفقه القانوني إطلاقاً", "الحق يقتصر على الأجانب فقط"], a: 0 },
+      { q: "2. «غير قابلة للتصرف» من أبرز خصائص حقوق الإنسان ويعني ذلك:", o: ["لا يمكن التنازل عنها أو بيعها أو انتزاعها إلا بضوابط قانونية استثنائية", "تتغير حسب جنسية الفرد ومكانته", "تُمنح لفترة زمنية محددة ثم تسقط", "تقتصر على أوقات السلم فقط"], a: 0 },
+      { q: "3. أي إصلاح في وادي الرافدين ارتبط لأول مرة بتقييد سلطة الحكام ووضع تعرفة للغرامات؟", o: ["قانون حمورابي", "إصلاحات أوروكاجينا (حوالي 2350 ق.م)", "قانون لبت عشتار", "قانون دراكون"], a: 1 },
+      { q: "4. أقدم قانون مكتشف أخذ بمبدأ التعويض المالي بالفضة بدلاً من القصاص:", o: ["قانون أورنمو (2113–2096 ق.م)", "قانون أشنونا", "مسلة حمورابي", "إصلاحات كليستينس"], a: 0 },
+      { q: "5. تميزت مسلة حمورابي بـ:", o: ["إلغاء العقوبات تماماً", "تدوين القوانين علناً والأخذ بمبدأ القصاص مع التمييز الطبقي", "مساواة تامة بين الأحرار والعبيد", "اقتصارها على المسائل الدينية"], a: 1 },
+      { q: "6. في أثينا، أي إصلاح ألغى استعباد المدينين ووسّع المشاركة السياسية للأحرار؟", o: ["قانون دراكون", "إصلاحات صولون (594 ق.م)", "مرسوم ميلان", "قانون الألواح الاثني عشر"], a: 1 },
+      { q: "7. أي مصلح أثيني نقل مركز القرار التشريعي إلى الجمعية الشعبية ورسّخ المساواة أمام القانون؟", o: ["كليستينس", "حمورابي", "جستنيان", "مونتسكيو"], a: 0 },
+      { q: "8. الأساس النظري للقانون الطبيعي عند الرومان:", o: ["نظام الأوستراكيزم", "قواعد عدالة عليا ثابتة تستلهمها القوانين الوضعية", "حصر المواطنة بالنبلاء", "إلغاء المحاكم المدنية"], a: 1 },
+      { q: "9. أول تدوين مكتوب للقانون الروماني جاء في:", o: ["قانون الألواح الاثني عشر", "ماجنا كارتا", "قانون الهيبياس كوربس", "إعلان فرجينيا"], a: 0 },
+      { q: "10. كيف نظّمت «صحيفة المدينة» العلاقة بعد الهجرة؟", o: ["ألغت حقوق غير المسلمين", "أقرّت حقوق مكونات المدينة ونظّمت التعايش بينها", "جعلت الحاكم فوق المساءلة", "حصرت الحقوق بالملكية العقارية"], a: 1 },
+      { q: "11. يُعد «حلف الفضول» نموذجاً مبكراً لـ:", o: ["نصرة المظلوم ورفع الظلم قبل الإسلام وأقرّه الإسلام", "الاحتكار التجاري", "نظام الوراثة الملكية", "قانون الضرائب الروماني"], a: 0 },
+      { q: "12. ذهب إلى أن الأفراد يتنازلون عن كامل حقوقهم لحاكم مطلق لحفظ الأمن:", o: ["جون لوك", "توماس هوبز", "جان جاك روسو", "فولتير"], a: 1 },
+      {
