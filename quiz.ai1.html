@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كويز الذكاء الاصطناعي — المحاضرة 1 𐙚</title>
+<style>
+  :root{--navy:#0f172a;--pink:#ec4899;--soft:#fdf2f8;--border:#fbcfe8;--ok:#15803d;--bad:#b91c1c}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(180deg,#fff1f7,#eef2ff);color:var(--navy);padding:18px}
+  .wrap{max-width:740px;margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:0 12px 30px rgba(15,23,42,.08)}
+  h1{margin:0 0 6px;font-size:1.35rem;color:var(--navy);text-align:center}
+  .sub{text-align:center;color:#64748b;font-size:.92rem;margin-bottom:18px}
+  .q{background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+  .qt{font-weight:700;margin-bottom:10px;line-height:1.5}
+  label{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #fce7f3;border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;font-size:.95rem}
+  input[type=radio]{accent-color:var(--pink)}
+  .exp{display:none;margin-top:8px;font-size:.86rem;color:#334155;background:#fff;padding:8px 10px;border-radius:8px;border-right:3px solid var(--navy)}
+  .ok{border-color:#86efac;background:#f0fdf4;color:var(--ok)}
+  .bad{border-color:#fca5a5;background:#fef2f2;color:var(--bad)}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  button{flex:1;min-width:160px;padding:12px 16px;border:none;border-radius:12px;font-weight:700;font-size:1rem;cursor:pointer}
+  .primary{background:linear-gradient(135deg,var(--pink),#db2777);color:#fff}
+  .sec{background:var(--navy);color:#fff}
+  #res{margin-top:16px;padding:14px;border-radius:14px;background:#f8fafc;border:1px solid #cbd5e1;text-align:center;font-weight:700;display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>𐙚 كويز أساسيات الذكاء الاصطناعي — المحاضرة 1</h1>
+  <div class="sub">المفاهيم، الأنواع، التاريخ، المبادئ الأخلاقية، والحوادث</div>
+  <form id="quizForm"></form>
+  <div class="btns">
+    <button type="button" class="primary" onclick="checkQuiz()">تصحيح الكويز</button>
+    <button type="button" class="sec" onclick="resetQuiz()">إعادة المحاولة</button>
+  </div>
+  <div id="res"></div>
+</div>
+<script>
+const data=[
+  {q:"1. من صاغ مصطلح الذكاء الاصطناعي (AI) في ورشة دارتموث عام 1956؟",o:["آلان تورينغ","جون مكارثي","يان ليكون"],a:1,e:"ورشة دارتموث 1956 سمّت المجال على يد جون مكارثي، بينما اقترح تورينغ لعبة المحاكاة 1950."},
+  {q:"2. أي نوع من الذكاء الاصطناعي يمثل الأنظمة الموجودة اليوم مثل الترجمة والمساعدات؟",o:["Narrow AI (الضيق)","General AI (العام AGI)","Super AI (الفائق)"],a:0,e:"الذكاء الضيق يتفوق في مهمة واحدة محددة، بينما العام والفائق لم يتحققا أو افتراضيان."},
+  {q:"3. ما العلاقة الصحيحة بين AI و ML و DL؟",o:["ML أوسع من AI","DL جزء من ML وهو جزء من AI","لا توجد علاقة بينهما"],a:1,e:"الذكاء الاصطناعي الدائرة الكبرى، بداخله التعلم الآلي، وبداخله الشبكات العصبية العميقة (Deep Learning)."},
+  {q:"4. أي حدث تاريخي ظهر فيه Transformer architecture؟",o:["1997","2012","2017"],a:2,e:"معمارية المحولات ظهرت عام 2017، وتلاها إطلاق ChatGPT للجمهور عام 2022."},
+  {q:"5. أي مبدأ من مبادئ AI المسؤول يعني شرح سبب اتخاذ القرار وكيف تم؟",o:["الإنصاف (Fairness)","الشفافية (Transparency)","المساءلة (Accountability)"],a:1,e:"الشفافية تعني قابلية الشرح والتوضيح، والإنصاف يعني عدم التمييز، والمساءلة تعني تحمل المسؤولية."},
+  {q:"6. أداة توظيف أمازون (2018) التي تحيّزت ضد النساء تمثل انتهاكاً لمبدأ:",o:["الإنصاف (Fairness)","الخصوصية","المراقبة البشرية"],a:0,e:"التدريب على بيانات غير متوازنة ورّث تحيزاً تاريخياً ضد النساء."},
+  {q:"7. حادثة سيارة أوبر ذاتية القيادة (2018) ترتبط غالباً بضعف:",o:["الشفافية","الموثوقية والسلامة والرقابة","الترجمة الآلية"],a:1,e:"فشل الرقابة على السلامة أدى إلى حادث مميت لأحد المشاة."},
+  {q:"8. ما السؤال الأساسي الذي يطرحه المهندسون حول مستقبل AI؟",o:["هل سيسيطر AI بالكامل؟","كيف نصممه ومن يتحكم فيه؟","لماذا نوقف التكنولوجيا؟"],a:1,e:"المستقبل خيار بشري مؤطر بالأخلاق والقانون والرقابة، وليس حتمية تقنية."},
+  {q:"9. أي وثائقي يركّز على تحيّز الخوارزميات والتعرف على الوجوه؟",o:["AlphaGo","Coded Bias","The Social Dilemma"],a:1,e:"Coded Bias (2020) يسلط الضوء على التحيز الخوارزمي في أنظمة التعرف على الوجوه."},
+  {q:"10. ماذا يعني مبدأ (المساءلة) في الأنظمة الذكية؟",o:["إخفاء الكود عن المستخدم","تحمل المالك/المشغّل البشري مسؤولية النتائج","جمع بيانات أكثر"],a:1,e:"الأنظمة لا تُساءل أخلاقياً بمفردها؛ المسؤولية تقع على الجهة البشرية المالكة أو المشغلة."}
+];
+const form=document.getElementById("quizForm");
+form.innerHTML=data.map((item,i)=>`
+  <div class="q" id="q${i}">
+    <div class="qt">${item.q}</div>
+    ${item.o.map((opt,j)=>`
+      <label><input type="radio" name="q${i}" value="${j}"><span>${opt}</span></label>
+    `).join("")}
+    <div class="exp" id="e${i}">${item.e}</div>
+  </div>
+`).join("");
+function checkQuiz(){
+  let score=0;
+  data.forEach((item,i)=>{
+    const box=document.getElementById("q"+i);
+    const exp=document.getElementById("e"+i);
+    const chosen=document.querySelector(`input[name="q${i}"]:checked`);
+    box.classList.remove("ok","bad");
+    if(chosen && Number(chosen.value)===item.a){
+      score++;box.classList.add("ok");
+    }else{
+      box.classList.add("bad");
+    }
+    exp.style.display="block";
+  });
+  const res=document.getElementById("res");
+  res.style.display="block";
+  res.textContent=`نتيجتك: ${score} من ${data.length} 𐙚`;
+}
+function resetQuiz(){
+  form.reset();
+  document.querySelectorAll(".q").forEach(el=>el.classList.remove("ok","bad"));
+  document.querySelectorAll(".exp").forEach(el=>el.style.display="none");
+  const res=document.getElementById("res");
+  res.style.display="none";
+}
+</script>
+</body>
+</html>
