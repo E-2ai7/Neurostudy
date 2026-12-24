@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كويز الذكاء الاصطناعي — المحاضرة 2 𐙚</title>
+<style>
+  :root{--navy:#0f172a;--pink:#ec4899;--soft:#fdf2f8;--border:#fbcfe8;--ok:#15803d;--bad:#b91c1c}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(180deg,#fff1f7,#eef2ff);color:var(--navy);padding:18px}
+  .wrap{max-width:740px;margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:0 12px 30px rgba(15,23,42,.08)}
+  h1{margin:0 0 6px;font-size:1.35rem;color:var(--navy);text-align:center}
+  .sub{text-align:center;color:#64748b;font-size:.92rem;margin-bottom:18px}
+  .q{background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+  .qt{font-weight:700;margin-bottom:10px;line-height:1.5}
+  label{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #fce7f3;border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;font-size:.95rem}
+  input[type=radio]{accent-color:var(--pink)}
+  .exp{display:none;margin-top:8px;font-size:.86rem;color:#334155;background:#fff;padding:8px 10px;border-radius:8px;border-right:3px solid var(--navy)}
+  .ok{border-color:#86efac;background:#f0fdf4;color:var(--ok)}
+  .bad{border-color:#fca5a5;background:#fef2f2;color:var(--bad)}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  button{flex:1;min-width:160px;padding:12px 16px;border:none;border-radius:12px;font-weight:700;font-size:1rem;cursor:pointer}
+  .primary{background:linear-gradient(135deg,var(--pink),#db2777);color:#fff}
+  .sec{background:var(--navy);color:#fff}
+  #res{margin-top:16px;padding:14px;border-radius:14px;background:#f8fafc;border:1px solid #cbd5e1;text-align:center;font-weight:700;display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>𐙚 كويز أساسيات الذكاء الاصطناعي — المحاضرة 2</h1>
+  <div class="sub">الوكيل الذكي، المصطلحات، PEAS، أنواع البيئات، والأنظمة المدمجة</div>
+  <form id="quizForm"></form>
+  <div class="btns">
+    <button type="button" class="primary" onclick="checkQuiz()">تصحيح الكويز</button>
+    <button type="button" class="sec" onclick="resetQuiz()">إعادة المحاولة</button>
+  </div>
+  <div id="res"></div>
+</div>
+<script>
+const data=[
+  {q:"1. ما المقصود بـ (Percept) في دورة عمل الوكيل الذكي؟",o:["مخرجات المشغلات في البيئة","قراءة المستشعر في لحظة معينة","البيانات التدريبية فقط"],a:1,e:"المدخلات تدخل عبر Sensors وتُسمى Percepts، والمخرجات تخرج عبر Actuators وتُسمى Actions."},
+  {q:"2. ما الفرق بين Feature و Label في تعلم الآلة؟",o:["Feature هي الإجابة الصحيحة و Label هو الإدخال","Feature صفة الإدخال و Label الإجابة الصحيحة","كلاهما يعني الخوارزمية"],a:1,e:"الـ Feature خاصية تُعطى للنموذج، والـ Label هو الناتج أو التصنيف الصحيح."},
+  {q:"3. ما المقصود بـ Generalisation (التعميم)؟",o:["حفظ بيانات التدريب بدقة 100%","الأداء الجيد على بيانات جديدة لم يرها النموذج أثناء التدريب","تقليل حجم الذاكرة Flash"],a:1,e:"التعميم يقيس قدرة النموذج على الاستدلال الصحيح مع بيانات جديدة."},
+  {q:"4. في إطار PEAS للمكنسة الروبوتية، أي عنصر يمثل Cliff sensors و LiDAR؟",o:["Performance","Environment","Sensors"],a:2,e:"حساسات الحافة والرادار/الكاميرا من المستشعرات (Sensors)."},
+  {q:"5. أي نوع من الوكلاء يعمل بقواعد if-then على القراءة الحالية فقط؟",o:["Simple reflex","Model-based","Utility-based"],a:0,e:"الوكيل الانعكاسي البسيط لا يحتفظ بحالة داخلية عن العالم."},
+  {q:"6. بيئة الشطرنج تُعد مثالاً شائعاً لبيئة:",o:["ملاحظة كلية ومحدودة (Discrete)","ملاحظة جزئية ومستمرة","عشوائية بالكامل بدون قواعد"],a:0,e:"رقعة الشطرنج واضحة بالكامل وحركاتها منفصلة ومحدودة."},
+  {q:"7. أين يُخزّن البرنامج (Firmware) عادةً في المتحكم الدقيق؟",o:["RAM","Flash","Sensors"],a:1,e:"ذاكرة Flash تحتفظ بالبرنامج، بينما RAM تحتفظ ببيانات التشغيل."},
+  {q:"8. أي منصة مناسبة لمشاريع IoT و TinyML وتحتوي Wi-Fi و Bluetooth؟",o:["ESP32","ملف CSV","معالج صوتي فقط"],a:0,e:"ESP32 متحكم دقيق مدمج فيه Wi-Fi و Bluetooth ويُستخدم في IoT و TinyML."},
+  {q:"9. في المكنسة الروبوتية، أي جزء يُفضّل تشغيله محلياً (On-Device)؟",o:["تقارير الطقس السحابية","تجنب الاصطدام وكشف الدرج فوراً","مزامنة سجل التنظيف"],a:1,e:"قرارات السلامة الفورية تحتاج استجابة سريعة بدون انتظار الإنترنت."},
+  {q:"10. ما تعريف الوكيل العقلاني (Rational Agent)؟",o:["الوكيل الذي يستخدم أكبر نموذج لغوي","الوكيل الذي يختار الفعل المتوقع أن يعظّم مقياس الأداء","الوكيل الذي يعمل بدون مستشعرات"],a:1,e:"العقلانية مرتبطة بتعظيم الأداء المتوقع بناءً على الإدراكات والقدرات."}
+];
+const form=document.getElementById("quizForm");
+form.innerHTML=data.map((item,i)=>`
+  <div class="q" id="q${i}">
+    <div class="qt">${item.q}</div>
+    ${item.o.map((opt,j)=>`
+      <label><input type="radio" name="q${i}" value="${j}"><span>${opt}</span></label>
+    `).join("")}
+    <div class="exp" id="e${i}">${item.e}</div>
+  </div>
+`).join("");
+function checkQuiz(){
+  let score=0;
+  data.forEach((item,i)=>{
+    const box=document.getElementById("q"+i);
+    const exp=document.getElementById("e"+i);
+    const chosen=document.querySelector(`input[name="q${i}"]:checked`);
+    box.classList.remove("ok","bad");
+    if(chosen && Number(chosen.value)===item.a){
+      score++;box.classList.add("ok");
+    }else{
+      box.classList.add("bad");
+    }
+    exp.style.display="block";
+  });
+  const res=document.getElementById("res");
+  res.style.display="block";
+  res.textContent=`نتيجتك: ${score} من ${data.length} 𐙚`;
+}
+function resetQuiz(){
+  form.reset();
+  document.querySelectorAll(".q").forEach(el=>el.classList.remove("ok","bad"));
+  document.querySelectorAll(".exp").forEach(el=>el.style.display="none");
+  const res=document.getElementById("res");
+  res.style.display="none";
+}
+</script>
+</body>
+</html>
